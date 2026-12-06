@@ -36,8 +36,13 @@
   /* ---------- 조이스틱 두 개 ---------- */
   main { flex: 1; display: flex; align-items: center; justify-content: space-around; gap: 10px; padding: 10px; }
   .stickWrap { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-  .stick { position: relative; width: min(42vw, 72vh); aspect-ratio: 1; border-radius: 22%;
+  .stick { position: relative; width: min(42vw, 62vh); aspect-ratio: 1; border-radius: 22%;
     background: radial-gradient(circle, #24365E 0%, #1B2A4A 70%); border: 2px solid #3A4A6B; touch-action: none; }
+  /* 브라우저 주소창을 뺀 실제 높이에 맞춤 (가로 화면에서 아래가 잘리지 않게) */
+  @supports (height: 100dvh) {
+    html, body { height: 100dvh; }
+    .stick { width: min(42vw, calc(100dvh - 150px)); }
+  }
   .stick::before, .stick::after { content: ""; position: absolute; background: #3A4A6B; }
   .stick::before { left: 50%; top: 8%; bottom: 8%; width: 1px; }
   .stick::after  { top: 50%; left: 8%; right: 8%; height: 1px; }
